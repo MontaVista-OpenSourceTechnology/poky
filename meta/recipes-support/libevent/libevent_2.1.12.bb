@@ -18,7 +18,12 @@ SRC_URI = "https://github.com/libevent/libevent/releases/download/release-${PV}-
            file://0002-test-regress.h-Increase-default-timeval-tolerance-50.patch \
            file://0003-test-mark-util-monotonic_prc_fallback-as-retriable.patch \
            file://0004-test-retriable-tests-are-marked-failed-only-when-all-a.patch \
+           file://CVE-2026-63382-1.patch \
+           file://CVE-2026-63382-2.patch \
+           file://CVE-2026-63383.patch \
            "
+
+PR .= ".1"
 
 SRC_URI[sha256sum] = "92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb"
 
