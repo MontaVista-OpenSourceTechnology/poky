@@ -21,9 +21,11 @@ SRC_URI = "https://github.com/libevent/libevent/releases/download/release-${PV}-
            file://CVE-2026-63382-1.patch \
            file://CVE-2026-63382-2.patch \
            file://CVE-2026-63383.patch \
+           file://CVE-2026-63384.patch \
+           file://CVE-2026-63385.patch \
            "
 
-PR .= ".1"
+PR .= ".2"
 
 SRC_URI[sha256sum] = "92e6de1be9ec176428fd2367677e61ceffc2ee1cb119035037a27d346b0403bb"
 
