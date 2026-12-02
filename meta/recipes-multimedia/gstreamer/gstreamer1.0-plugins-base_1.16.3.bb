@@ -31,8 +31,9 @@ SRC_URI = " \
             file://CVE-2025-47808.patch \
             file://CVE-2025-47806.patch \
             file://CVE-2025-47807.patch \
+            file://CVE-2026-18297.patch \
             "
-PR .= ".6"
+PR .= ".7"
 SRC_URI[md5sum] = "e3ddb1bae9fb510b49a295f212f1e6e4"
 SRC_URI[sha256sum] = "9f02678b0bbbcc9eff107d3bd89d83ce92fec2154cd607c7c8bd34dc7fee491c"
 
