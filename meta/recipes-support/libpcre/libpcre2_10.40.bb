@@ -14,8 +14,10 @@ SRC_URI = "https://github.com/PhilipHazel/pcre2/releases/download/pcre2-${PV}/pc
     file://CVE-2022-41409.patch \
     file://CVE-2026-103111.patch \
     file://CVE-2026-86145.patch \
+    file://CVE-2026-89157.patch \
+    file://CVE-2026-89161.patch \
 "
-PR .= ".2"
+PR .= ".3"
 UPSTREAM_CHECK_URI = "https://github.com/PhilipHazel/pcre2/releases"
 
 SRC_URI[sha256sum] = "14e4b83c4783933dc17e964318e6324f7cae1bc75d8f3c79bc6969f00c159d68"
