@@ -1,7 +1,7 @@
 require glib.inc
 
 PE = "1"
-PR = "r3.5"
+PR = "r3.6"
 
 SHRT_VER = "${@oe.utils.trim_version("${PV}", 2)}"
 
@@ -29,6 +29,8 @@ SRC_URI = "${GNOME_MIRROR}/glib/${SHRT_VER}/glib-${PV}.tar.xz \
            file://CVE-2025-14087-p1.patch \
            file://CVE-2025-14087-p2.patch \
            file://CVE-2025-14087-p3.patch \
+           file://gdbusintrospection-Add-some-assertions-before-array-.patch \
+           file://CVE-2026-58016.patch \
            "
 
 SRC_URI_append_class-native = " file://relocate-modules.patch"
