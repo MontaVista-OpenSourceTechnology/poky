@@ -23,8 +23,11 @@ SRC_URI = "https://github.com/openssl/openssl/releases/download/openssl-${PV}/op
            file://CVE-2026-75805-1.patch \
            file://CVE-2026-75805-2.patch \
            file://CVE-2026-84782.patch \
+           file://CVE-2026-75806.patch \
+           file://CVE-2026-54872.patch \
+           file://CVE-2026-77696.patch \
           "
-PR .= ".1"
+PR = "r2"
 
 SRC_URI:append:class-nativesdk = " \
            file://environment.d-openssl.sh \
