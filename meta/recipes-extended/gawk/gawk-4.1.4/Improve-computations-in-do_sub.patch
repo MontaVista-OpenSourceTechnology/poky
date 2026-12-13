@@ -1,0 +1,88 @@
+From b88e0a71eaae6efb9bf4164ae095bccc07965115 Mon Sep 17 00:00:00 2001
+From: "Arnold D. Robbins" <arnold@skeeve.com>
+Date: Mon, 13 Apr 2015 18:31:23 +0300
+Subject: [PATCH] Improve computations in do_sub.
+
+---
+ ChangeLog |  7 +++++++
+ builtin.c | 26 ++++++++++++++++++++++----
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+
+This fixes CVE-2026-40469. Dependency Patch #2.
+
+Signed-off-by: Javier Campos <jcampos@mvista.com>
+
+Index: gawk-4.1.4/builtin.c
+===================================================================
+--- gawk-4.1.4.orig/builtin.c
++++ gawk-4.1.4/builtin.c
+@@ -2910,8 +2910,16 @@ set_how_many:
+ 		 * create the result, copying in parts of the original
+ 		 * string 
+ 		 */
+-		len = matchstart - text + repllen
+-		      + ampersands * (matchend - matchstart);
++
++		/*
++		 * add 1 to len to handle "empty" case where
++		 * matchend == matchstart and we force a match on a single
++		 * char.  Use 'matchend - text' instead of 'matchstart - text'
++		 * because we may not actually make any substitution depending
++		 * on the 'global' and 'how_many' values.
++		 */
++		len = matchend - text + repllen
++		      + ampersands * (matchend - matchstart) + 1;
+ 		sofar = bp - buf;
+ 		while (buflen < (sofar + len + 1)) {
+ 			buflen *= 2;
+@@ -3020,6 +3028,11 @@ set_how_many:
+ 		textlen = text + textlen - matchend;
+ 		text = matchend;
+ 
++#if 0
++		if (bp - buf > sofar + len)
++			fprintf(stderr, "debug: len = %zu, but used %ld\n", len, (long)((bp - buf) - (long)sofar));
++#endif
++
+ 		if ((current >= how_many && ! global)
+ 		    || ((long) textlen <= 0 && matchstart == matchend)
+ 		    || research(rp, t->stptr, text - t->stptr, textlen, RE_NEED_START) == -1)
+@@ -3027,12 +3040,17 @@ set_how_many:
+ 
+ 	}
+ 	sofar = bp - buf;
+-	if (buflen - sofar - textlen - 1) {
++	if (buflen < (sofar + textlen + 1)) {
+ 		buflen = sofar + textlen + 1;
+ 		erealloc(buf, char *, buflen, "do_sub");
+ 		bp = buf + sofar;
+ 	}
+-	for (scan = matchend; scan < text + textlen; scan++)
++	/*
++	 * Note that text == matchend, since that assignment is made before
++	 * exiting the 'for' loop above. Thus we copy in the rest of the
++	 * original string.
++	 */
++	for (scan = text; scan < text + textlen; scan++)
+ 		*bp++ = *scan;
+ 	*bp = '\0';
+ 	textlen = bp - buf;
+Index: gawk-4.1.4/ChangeLog
+===================================================================
+--- gawk-4.1.4.orig/ChangeLog
++++ gawk-4.1.4/ChangeLog
+@@ -819,6 +819,14 @@
+ 	Unrelated:
+ 	* builtin.c (call_sub): Fix for indirect gensub, 3 args now works.
+ 
++2015-04-14         Andrew J. Schorr      <aschorr@telemetry-investments.com>
++		   Arnold D. Robbins     <arnold@skeeve.com>
++
++	* builtin.c (do_sub): Make computations smarter; initial len
++	to malloc, test for final amount after all matches done and
++	need to copy in the final part of the original string.
++
++
+ 2015-04-13         Arnold D. Robbins     <arnold@skeeve.com>
+ 
+ 	* regcomp.c (analyze): Prevent malloc(0).
