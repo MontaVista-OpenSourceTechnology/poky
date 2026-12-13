@@ -1,0 +1,29 @@
+From 130ce413f0028101cc3060d99329d33532337efb Mon Sep 17 00:00:00 2001
+From: "Arnold D. Robbins" <arnold@skeeve.com>
+Date: Wed, 17 Dec 2025 16:06:19 +0200
+Subject: Fixes to avoid undefined behavior.
+
+---
+ ChangeLog         |  5 +++++
+ node.c            |  2 +-
+ support/ChangeLog |  5 +++++
+ support/charset.c | 12 ++++++++----
+ 4 files changed, 19 insertions(+), 5 deletions(-)
+
+This fixes CVE-2026-40468, Dependency Patch.
+
+Signed-off-by: Javier Campos <jcampos@mvista.com>
+
+Index: gawk-4.1.4/node.c
+===================================================================
+--- gawk-4.1.4.orig/node.c
++++ gawk-4.1.4/node.c
+@@ -499,7 +499,7 @@ int
+ parse_escape(const char **string_ptr)
+ {
+ 	int c = *(*string_ptr)++;
+-	int i;
++	long i;
+ 	int count;
+ 	int j;
+ 	const char *start;
