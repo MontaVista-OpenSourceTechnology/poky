@@ -40,7 +40,6 @@ SRC_URI = "https://curl.se/download/${BP}.tar.xz \
            file://CVE-2026-5545.patch \
            file://CVE-2026-6253.patch \
            file://CVE-2026-6429.patch \
-           file://CVE-2026-7168.patch \
            file://CVE-2026-4873.patch \
            file://CVE-2026-13608.patch \
            file://CVE-2026-8286.patch \
