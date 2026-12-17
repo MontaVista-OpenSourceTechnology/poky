@@ -18,8 +18,8 @@ PACKAGECONFIG[mpfr] = "--with-mpfr,--without-mpfr, mpfr"
 SRC_URI = "${GNU_MIRROR}/gawk/gawk-${PV}.tar.gz \
            file://run-ptest \
            file://test-arrayind1-Remove-hashbang-line.patch \
-           file://Improve-computations-in-do_sub.patch \
-           file://CVE-2026-40469.patch \
+           file://Fixes_to_avoid_undefined_behavior.patch \
+           file://CVE-2026-40468.patch \
            file://More-fixes-to-stop-allocating-an-extra-byte.patch \
            file://Improve-computations-in-do_sub.patch \
            file://CVE-2026-40469.patch \
